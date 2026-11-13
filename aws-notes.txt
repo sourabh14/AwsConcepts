@@ -4,44 +4,49 @@ AWS Notes
 Contents
 ========
 
+Part 1
 1. AWS Intro
 2. IAM (Identity and Access Management)
-
 3. EC2 (Elastic Compute Cloud)
+
+Part 2
 4. EBS (Elastic Block Store)
 5. ELB (Elastic Load Balancer)
 6. ASG (Auto-Scaling Group)
 
+Part 3
 7. S3 (Simple Storage Service) and Advanced Concepts
 8. RDS (Relational Database Service)
 9. AWS Aurora
 10. AWS DynamoDB
 
+Part 4
 11. AWS Lambda
 12. AWS CloudFormation IAC 
 13. AWS Route 53
 14. AWS CloudFront CDN
-15. AWS VPC (Virtual Private Cloud)
 
-Containers on AWS
+Part 5
+15. AWS VPC (Virtual Private Cloud)
 16. AWS ECS (Elastic Container Service)
 17. AWS EKS (Elastic Kubernetes Service)
 
-AWS Integration & Messaging
+Part 6
 18. AWS SQS (Simple Queue Service)
 19. AWS SNS (Simple Notification Service)
 20. AWS Kinesis
 
+Part 7
 AWS Security & Encryption
 21. AWS KMS (Key Management Service)
 22. AWS Secret Manager
 23. AWS Certificate Manager (ACM)
 24. AWS Web Application Firewall (WAF)
 
+Part 8
 Other topics
 25. AWS Organizations
 26. Disaster Recovery & Migrations
-
 AWS Monitoring, Audit and Performance 
 27. CloudWatch 
 28. CloudTrail & AWS Config
@@ -88,7 +93,7 @@ Exam Day Tips for SAA-C03
 
 1. AWS Intro
 ============
-	- AWS is Amazon's cloud computing platform
+	- AWS is Amazon's cloud computing platform. It is a cloud provider
 	- It lets you rent computing resources over the internet and pay only for what you use.
 	- Most popular services:
 		Compute – Run applications and websites using virtual servers (e.g., Amazon EC2, AWS Lambda).
@@ -236,6 +241,16 @@ Exam Day Tips for SAA-C03
 			aws sts get-caller-identity
 
 
+	Types of AWS Services
+	---------------------
+		Regional services													Global services
+		-----------------													---------------
+		Resources are created in a particular Region.						Resources are managed at a global/account level.
+		Resources in Mumbai are separate from resources in Singapore.		No separate copy is needed in each Region.
+		Examples: EC2, RDS, VPC, Lambda										Examples: IAM, Route 53, CloudFront, WAF
+		Most AWS services are region-scoped
+
+
 
 2. IAM (Identity and Access Management)
 =======================================
@@ -267,7 +282,6 @@ Exam Day Tips for SAA-C03
 			- Use IAM Roles for applications running on AWS instead of hardcoding long-term access keys.
 
 			Spring boot app -> aws sdk -> Automatically discovers EC2 role credentials -> EC2 Instance Metadata Service (IMDS) Provides temporary access key, secret key and session token
-
 
 
 		IAM Policy
@@ -357,11 +371,11 @@ Exam Day Tips for SAA-C03
 
 		- Storage: type and size of storage (eg: ebs volume)
 			- EC2 commonly uses EBS (Elastic Block Store) for persistent disk storage.
-			EC2
-			 ├── OS
-			 ├── Application
-			 └── EBS volume
-			       └── Application data
+				EC2
+				 ├── OS
+				 ├── Application
+				 └── EBS volume
+				       └── Application data
 	       - Think of EBS as the hard disk/SSD attached to your EC2 machine.
 
 		- Security Group 
@@ -369,15 +383,15 @@ Exam Day Tips for SAA-C03
 			- set up firewall, rules to control inbound/outbound traffic
 			- Security Groups are primarily stateful and control inbound/outbound traffic.
 
-			Internet
-			   |
-			   | HTTP : 80
-			   | HTTPS : 443
-			   ↓
-			Security Group
-			   |
-			   ↓
-			EC2
+				Internet
+				   |
+				   | HTTP : 80
+				   | HTTPS : 443
+				   ↓
+				Security Group
+				   |
+				   ↓
+				  EC2
 
 		- Key pair: 
 			- You need a way to securely connect to the instance.
@@ -386,8 +400,10 @@ Exam Day Tips for SAA-C03
 
 		virtual CPU
 		-----------
-		- A vCPU (virtual CPU) is a unit of CPU processing capacity assigned to a VM.
-		- A vCPU isn't necessarily equivalent to a dedicated physical core. Its actual relationship to hardware depends on the virtualization technology and the instance architecture.
+			- A vCPU (virtual CPU) is a unit of CPU processing capacity assigned to a VM.
+			- A physical CPU is an actual processor installed in a physical server.
+			- A virtual CPU is a logical processing unit allocated to a virtual machine by the underlying virtualization infrastructure.
+			- A vCPU isn't necessarily equivalent to a dedicated physical core. Its actual relationship to hardware depends on the virtualization technology and the instance architecture.
 
 
 		EC2 pricing concept
@@ -408,8 +424,8 @@ Exam Day Tips for SAA-C03
 
 		EC2 and Auto Scaling
 		--------------------
-			- AWS can automatically add/remove instances based on policies and metrics.
-			- Usually this works together with Load Balancer 
+			- AWS can automatically add/remove instances based on policies and metrics
+			- Usually this works together with Load Balancer
 
 		Create EC2 instance and host a static website
 		---------------------------------------------
@@ -420,30 +436,27 @@ Exam Day Tips for SAA-C03
 			- Launch instance
 			- Open http://<EC2-Public-IP>
 
-
-
 		Access to EC2 instance
-		---------------------------
-		Using EC2 instance connect:
-			- Go to instance -> Go to connect
-			- ec2-user is already created
-			- Click on connect
-			- Check cpu, memory:
-				free -h
-				df -h
-			- cd /var/www/html. Update index.html and check if it reflects in website
-			- Note: if it is readonly file then update the permission: sudo chown ec2-user:ec2-user index.html
+		----------------------
+			Using EC2 instance connect:
+				- Go to instance -> Go to connect
+				- ec2-user is already created
+				- Click on connect
+				- Check cpu, memory:
+					free -h
+					df -h
+				- cd /var/www/html. Update index.html and check if it reflects in website
+				- Note: if it is readonly file then update the permission: sudo chown ec2-user:ec2-user index.html
 
-		SSH access
-			# Locate or download your private key file
-			# your private key should be accessible only to you.
-			chmod 400 "my-web-server-key.pem"
-			ssh -i "my-web-server-key.pem" ec2-user@ec2-13-203-219-35.ap-south-1.compute.amazonaws.com
+			SSH access
+				# Locate or download your private key file
+				# your private key should be accessible only to you.
+				chmod 400 "my-web-server-key.pem"
+				ssh -i "my-web-server-key.pem" ec2-user@ec2-13-203-219-35.ap-south-1.compute.amazonaws.com
 
 		Private Key
 		-----------
-			A .pem file contains your private cryptographic key.
-			AWS uses public-key cryptography to authenticate you.
+			A .pem file contains your private cryptographic key. AWS uses public-key cryptography to authenticate you.
 			When you create an EC2 key pair, AWS creates two related keys:
 
 			Key Pair
@@ -455,45 +468,93 @@ Exam Day Tips for SAA-C03
 			   └── kept by YOU
 
 		   	The private key stays with you. The public key is placed on the EC2 instance. You should never share the .pem file.
-		   	IMP: AWS does not let you download that private key again. If you lose it, you can't simply click "Download key" again and get the same private key.  
+		   	IMP: AWS does not let you download that private key again. If you lose it, you can't simply click "Download key" again and get the same private key
 
 
 Security Groups
----------------
-	- An AWS Security Group (SG) is essentially a virtual firewall for your EC2 instance.
-	- It controls what network traffic is allowed to reach your EC2 instance and what traffic can leave it.
-	- You can define rules for :
-		Protocols (http, https, ssh)
-		IP Addresses (allow traffic from certain IP range)
+===============
+	
+	Intro:
+	-----
+		- An AWS Security Group (SG) is essentially a virtual firewall for your EC2 instance (network interfaces).
+		- It controls what network traffic is allowed to reach your EC2 instance and what traffic can leave it.
+		- You can define rules for:
+			Protocols (http, https, ssh)
+			IP Addresses (allow traffic from certain IP range)
 
-	- Inbound rules: traffic coming INTO your EC2 instance.
+	Inbound and Outbound Rules
+	--------------------------
+		- Inbound rules: traffic coming INTO your EC2 instance
+			| Type  | Port | Source      | Purpose        |
+			| ----- | ---: | ----------- | -------------- |
+			| SSH   |   22 | My IP       | Connect to EC2 |
+			| HTTP  |   80 | `0.0.0.0/0` | Public website |
+			| HTTPS |  443 | `0.0.0.0/0` | HTTPS website  |
 
-		| Type  | Port | Source      | Purpose        |
-		| ----- | ---: | ----------- | -------------- |
-		| SSH   |   22 | My IP       | Connect to EC2 |
-		| HTTP  |   80 | `0.0.0.0/0` | Public website |
-		| HTTPS |  443 | `0.0.0.0/0` | HTTPS website  |
+		- Outbound rules: traffic going OUT of your EC2 instance. For example, your EC2 might need to download packages:
+		- By default, AWS generally creates a rule allowing all outbound traffic.
 
-	- Outbound rules: traffic going OUT of your EC2 instance. For example, your EC2 might need to download packages:
-	- By default, AWS generally creates a rule allowing all outbound traffic.
+	Instance and SG
+	---------------
+		- Security group works at instance (aws resource) level.
+		- More specifically Security Groups are associated with network interfaces (ENIs), rather than simply being attached to an EC2 instance. 
+		- An EC2 instance can have multiple network interfaces, and each network interface can have multiple security groups.
+		- Multiple Security Groups can be attached to an EC2 network interface. For example:
+			- SG-Web: allows HTTP and HTTPS.
+			- SG-SSH: allows SSH from your IP.
+			- SG-Monitoring: allows monitoring traffic.
+		- The effective permissions are the combined (union) of the allow rules from all attached Security Groups.
 
-	- Security group works at instance (aws resource) level
-		Two resource can share same security group
-
-	- Security Groups are stateful:
+	Statefullness
+	-------------
+		- Security Groups are stateful:
+		- Response traffic for an allowed connection is automatically permitted.
 		- If you allow traffic in one direction, the returning traffic in the opposite direction is automatically 
 			allowed, regardless of your inbound or outbound rules.
 		- AWS remembers that the inbound/outbound connection was allowed and permits the corresponding response traffic.
 		- In comparison Network ACL are Stateless
 
-	- Security Groups allow traffic; they don't deny it
+	Allow rules
+	------------
+		- Security Groups allow traffic; they don't deny it
 		- Security Groups contain allow rules.
 		- Anything that doesn't match an allowed rule is implicitly blocked.
 
-	- SSH should not be open to everyone
+	SSH Best practice
+	------------------
+		- SSH should not be open to everyone
 		- SSH 22 0.0.0.0/0 -> bad security practice. Anyone on the internet can attempt to connect to your SSH port.
 
-	- Security groups are region specific service
+	VPC Scope 
+	---------
+		- Security groups are region specific service
+		- A Security Group belongs to a particular VPC.
+		- You cannot directly attach a Security Group from one VPC to an EC2 network interface in another VPC.
+		- Every VPC has a default Security Group.
+
+	References:
+	-----------
+		- A Security Group can reference another Security Group as its source or destination.
+		- Useful for communication between application and database EC2 instances.
+		- You don't always need to specify an IP address as the source. You can specify another Security Group.
+		- Suppose you have two EC2 instances:
+				Application EC2
+				SG-App
+				Runs your Spring Boot application
+
+				Port 3306 allowed from SG-App
+
+				Database EC2
+				SG-Database
+				Runs MySQL database
+
+		- You configure the inbound rule of SG-Database as:
+			Type	Port	Source
+			MySQL	3306	SG-App
+		- This means only resources associated with SG-App can access the database on port 3306, subject to other network controls.
+		- Benefit: Avoids hardcoding IP addresses. If the application EC2 instance's IP address changes, you don't need to update the database security group manually.
+
+		
 
 
 

@@ -8,14 +8,77 @@ AWS Notes Questions
 		- AZ, usecase
 		- Edge locations
 	Q3. Name 4 Ways to access AWS Services
+	Q4. Types of aws services
 
 2. IAM 
 	Q1. Explain IAM 
 	Q2. Explain user, groups, role (usecase) and policy
-	Q3. Role vs User
-	Q4. Principles - Least Privilege Principle, Explicit Deny
-	Q5. Security group vs IAM
-	Q6. Global service
+	Q3. Principles - Least Privilege Principle, Explicit Deny
+	Q4. Security group vs IAM
+	Q5. Global service
+
+3. EC2
+	Q1. Explain ec2
+	Q2. Explain terms:
+		- Instance Type
+		- AMI
+		- Storage
+		- Security Groups
+		- Key pair
+	Q3. Explain vCPU
+	Q4. Explain EC2 pricing concept - three types
+	Q5. Explain EC2 and Auto Scaling
+	Q6. Steps to Create EC2 instance and host a static website
+	Q7. How can we access ec2 instance - instance connect, ssh access
+
+  Security Group
+	Q1. Explain security group
+	Q2. Explain inbound rules and outbound rules
+	Q3. Explain relationship b/w instance and SG
+	Q4. Explain SG and statefullness
+	Q5. Explain SG and Allow rules
+	Q6. Is there ssh best practice?
+	Q7. Explain vpc scope of SG
+	Q8. Explain SG references
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
