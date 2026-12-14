@@ -7,7 +7,7 @@ Contents
 Part 1
 1. AWS Intro
 2. IAM (Identity and Access Management)
-3. EC2 (Elastic Compute Cloud)
+3. EC2 (Elastic Compute Cloud) & Security Groups
 
 Part 2
 4. EBS (Elastic Block Store)
@@ -50,6 +50,8 @@ Other topics
 AWS Monitoring, Audit and Performance 
 27. CloudWatch 
 28. CloudTrail & AWS Config
+
+
 
 ----------------------------------------------
 
@@ -124,10 +126,10 @@ Exam Day Tips for SAA-C03
 				us-east-1        → N. Virginia
 			- A Region contains multiple Availability Zones. 
 			- Why choose region?
-				- Latency: Put your application closer to your users. 
-				- Compliance/data residency: Some applications have requirements about where data is stored.
-				- Service availability: Not every AWS service or feature is available in every Region.
-				- Cost: AWS pricing can differ by Region.
+				- Latency: Put your application closer to your users
+				- Compliance/data residency: Some applications have requirements about where data is stored
+				- Service availability: Not every AWS service or feature is available in every Region
+				- Cost: AWS pricing can differ by Region
 
 		Availability Zone (AZ)
 		----------------------
@@ -172,6 +174,9 @@ Exam Day Tips for SAA-C03
 			- CloudFront uses a much larger global network of Points of Presence (PoPs)/edge locations to bring 
 				content closer to users. AWS currently lists 750+ CloudFront PoPs and 15 regional edge caches.
 
+
+
+
 	Ways to access AWS Services:
 	---------------------------
 
@@ -188,18 +193,9 @@ Exam Day Tips for SAA-C03
 			username: iamadmin	
 
 
-		CloudShell
-		---------
-
 		AWS SDKs and APIs
 		-----------------
 			- code based access to aws
-
-			IAM ADMIN access keys
-
-			# Following secrets are now deleted
-			access-key-id: 
-			secret-access-key: 
 
 
 		AWS CLI 
@@ -241,6 +237,21 @@ Exam Day Tips for SAA-C03
 			aws sts get-caller-identity
 
 
+	AWS Account
+	-----------
+		- A container that gives access to AWS service and allows you to use, manage and pay for AWS resources
+		- An AWS account provides:
+			- AWS Resources
+			- IAM
+			- Billing
+			- Security
+			- Resource Management
+
+		- Functions:
+			Resources container 
+			Security boundary 
+
+
 	Types of AWS Services
 	---------------------
 		Regional services													Global services
@@ -254,6 +265,7 @@ Exam Day Tips for SAA-C03
 
 2. IAM (Identity and Access Management)
 =======================================
+	- IAM is a web service to control access to AWS resources
 	- IAM is AWS's service for controlling who can access AWS resources and what they are allowed to do.
 	- IAM = authentication + authorization for AWS resources
 	- Four concepts:
@@ -279,7 +291,7 @@ Exam Day Tips for SAA-C03
 					- Application uses those credentials to access S3.
 					- You don't need to put: AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... inside your application.
 					- You don't need to manually refresh them. The AWS SDK's default credentials provider retrieves refreshed credentials from the EC2 metadata service when needed.
-			- Use IAM Roles for applications running on AWS instead of hardcoding long-term access keys.
+			- Use IAM Roles for applications running on AWS instead of hardcoding long-term access keys
 
 			Spring boot app -> aws sdk -> Automatically discovers EC2 role credentials -> EC2 Instance Metadata Service (IMDS) Provides temporary access key, secret key and session token
 
@@ -400,8 +412,8 @@ Exam Day Tips for SAA-C03
 
 		virtual CPU
 		-----------
-			- A vCPU (virtual CPU) is a unit of CPU processing capacity assigned to a VM.
 			- A physical CPU is an actual processor installed in a physical server.
+			- A vCPU (virtual CPU) is a unit of CPU processing capacity assigned to a VM.
 			- A virtual CPU is a logical processing unit allocated to a virtual machine by the underlying virtualization infrastructure.
 			- A vCPU isn't necessarily equivalent to a dedicated physical core. Its actual relationship to hardware depends on the virtualization technology and the instance architecture.
 
@@ -410,12 +422,12 @@ Exam Day Tips for SAA-C03
 		-------------------
 			- EC2 follows a pay-for-usage model, but AWS provides several pricing options.
 
-			On-Demand
-				- Pay for what you use without a long-term commitment.
+			On-Demand Instances
+				- Pay for what you use without a long-term commitment
 				- unpredictable workloads / temporary workloads
 
 			Reserved Instances / Savings Plans
-				- Commit to usage for a longer period in exchange for lower effective cost.
+				- Commit to usage for a longer period in exchange for lower effective cost
 				- predictable workloads
 
 			Spot Instances
@@ -516,7 +528,6 @@ Security Groups
 
 	Allow rules
 	------------
-		- Security Groups allow traffic; they don't deny it
 		- Security Groups contain allow rules.
 		- Anything that doesn't match an allowed rule is implicitly blocked.
 
@@ -554,18 +565,53 @@ Security Groups
 		- This means only resources associated with SG-App can access the database on port 3306, subject to other network controls.
 		- Benefit: Avoids hardcoding IP addresses. If the application EC2 instance's IP address changes, you don't need to update the database security group manually.
 
-		
+
+
+
+Block vs. File vs. Object Storage
+=================================
+	- Block, File, and Object Storage are three different ways of storing data.
+
+	Block Storage
+	-------------
+		- Data is divided into fixed-sized blocks.
+		- Each block has a unique address.
+		- The operating system manages the blocks and organises them into files using a filesystem.
+		- It provides low-latency, high-performance storage.	
+		- use cases:
+			- EC2 boot volumes.
+			- Relational databases.
+			- Applications requiring low-latency storage.
+
+	File Storage
+	------------
+		- Data is organised into files and directories (folders).
+		- Files have names and paths.
+		- You can create, read, update, and delete files.
+		- Multiple machines can access the same shared filesystem.
+		- Real-world analogy: A shared folder on your office network or Google Drive-like folder structure.
+		- AWS service: Amazon EFS (Elastic File System)
+
+	Object Storage
+	--------------
+		- Data is stored as objects.
+		- Each object contains:
+		  - Data (actual content).
+		  - Metadata (information about the object).
+		  - Unique key (identifier used to retrieve it).
+		- Objects are accessed using APIs, typically HTTP-based APIs.
+		- It doesn't use a traditional hierarchical filesystem.
+
 
 
 
 4. AWS Elastic Block Store (EBS)
-=================================
+================================
 	- AWS's service for providing persistent block-level storage to EC2 instances
 		EC2 = computer
 		EBS = hard disk attached to that computer
-	
+
 	- Usage:
-		Operating system
 		Application files
 		Logs
 		Configuration
@@ -575,9 +621,9 @@ Security Groups
 	- Features:
 
 		- EBS is block storage
-			- "Block storage" means the storage behaves like a disk/drive that the operating system can format and use.
-			- like a local physical hard drive or SSD plugged into a server via a high-speed cable.
-		
+			- "Block storage" means the storage behaves like a disk/drive that the operating system can format and use
+			- like a local physical hard drive or SSD plugged into a server via a high-speed cable
+
 		- EBS is persistent
 			- If you stop the EC2 instance: When you start the instance again, the EBS volume can still contain your data.
 			- EC2 - stop vs terminate
@@ -605,15 +651,30 @@ Security Groups
 
 		      - If we want to attach EBS in one AZ, to another AZ, then we can create a snapshot and then create EBS in another AZ with same snapshot
 
+      	- Multiple volumes: 
+			- You can attach additional EBS volumes
+			- Suppose your application needs more storage. You can create another volume:
 
-		- EBS vs EC2 instance store
-			|                        | EBS             | Instance Store            |
-			| ---------------------- | --------------- | ------------------------- |
-			| Persistent             | ✅               | ❌                         |
-			| Survives stop          | ✅               | ❌                         |
-			| Can be used as OS disk | ✅               | ✅ on supported types      |
-			| Network-attached       | Yes             | Physically attached       |
-			| Typical use            | Persistent data | Temporary/high-speed data |
+		- EBS snapshot and Encryption
+			- A snapshot is essentially a point-in-time backup of an EBS volume.
+			- You can use snapshots to:
+				Back up data
+				Create new EBS volumes
+				Create AMIs
+				Recover from failures
+			- Can be encrypted
+
+		- EC2 instance store: 
+			- temporary, block-level storage physically attached to the host computer.
+			- It provides very high-performance storage with low latency, but is temporary
+			- EBS vs EC2 instance store
+				|                        | EBS             | Instance Store            |
+				| ---------------------- | --------------- | ------------------------- |
+				| Persistent             | ✅               | ❌                       |
+				| Survives stop          | ✅               | ❌                       |
+				| Can be used as OS disk | ✅               | ✅ on supported types    |
+				| Network-attached       | Yes             | Physically attached       |
+				| Typical use            | Persistent data | Temporary/high-speed data |
 
 		- EBS vs S3
 			- EBS is a block storage. Use it when your application needs something that behaves like a disk.
@@ -625,18 +686,6 @@ Security Groups
 				Backups
 				Static assets
 				Data files
-
-		- You can attach additional EBS volumes
-			- Suppose your application needs more storage. You can create another volume:
-
-		- EBS snapshot and Encryption
-			- A snapshot is essentially a point-in-time backup of an EBS volume.
-			- You can use snapshots to:
-				Back up data
-				Create new EBS volumes
-				Create AMIs
-				Recover from failures
-			- Can be encrypted
 
 	- EBS volume types
 	------------------
@@ -675,9 +724,9 @@ Security Groups
         - Layer 7 (Application layer) HTTP/HTTPS load balancer
 
 	Benefits:
-		- Scalability — more servers can handle more traffic.
+		- Scalability — more servers can handle more traffic
 		- High availability — if one server fails, traffic can be sent to healthy servers. Minimal downtime
-		- A single entry point — users don't need to know the IP addresses of individual EC2 instances.
+		- A single entry point — users don't need to know the IP addresses of individual EC2 instances
 
 	Listener and Target Group
 		- A listener waits for incoming connections on a particular port/protocol.
@@ -685,17 +734,17 @@ Security Groups
 				/api/*      → Backend target group
 				/images/*   → Image target group
 
-		- A target group contains the resources that should receive traffic. For example:
-				Target Group
-				├── EC2 #1
-				├── EC2 #2
-				└── EC2 #3
+		- A target group contains the resources that should receive traffic. For example:       
+			Target Group
+			├── EC2 #1
+			├── EC2 #2
+			└── EC2 #3
 
 	Routing Decision
 		- The load balancer can make routing decisions based on things such as:
-			Target health
+			Target health 
 			Listener rules
-			HTTP host
+			HTTP host     
 			URL path
 			Ports/protocols
 

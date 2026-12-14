@@ -1,24 +1,29 @@
 AWS Notes Questions
 ===================
 
-1. AWS Intro
-	Q1. Explain AWS and popular services
-	Q2. Explain AWS global infra? 
-		- Region, why use region? 
-		- AZ, usecase
-		- Edge locations
-	Q3. Name 4 Ways to access AWS Services
-	Q4. Types of aws services
-
-2. IAM 
-	Q1. Explain IAM 
-	Q2. Explain user, groups, role (usecase) and policy
+1. AWS Intro 		✅
+	Q1. Explain AWS and popular services 						
+	Q2. Explain AWS global infra?  					  			
+		- Region, why use region?  									
+		- AZ, usecase 											
+		- Edge locations 										
+	Q3. Name 3 Ways to access AWS Services 						
+	Q4. Explain AWS Account 			 							
+	Q5. Types of AWS services 									
+	
+2. IAM 		 		✅
+	Q1. Explain IAM  											
+	Q2. Explain 
+		- user, 
+		- groups, 
+		- role (usecase) and 
+		- policy
 	Q3. Principles - Least Privilege Principle, Explicit Deny
 	Q4. Security group vs IAM
 	Q5. Global service
-
-3. EC2
-	Q1. Explain ec2
+ 
+3. EC2 				✅
+	Q1. Explain ec2 and ec2 instance
 	Q2. Explain terms:
 		- Instance Type
 		- AMI
@@ -26,12 +31,12 @@ AWS Notes Questions
 		- Security Groups
 		- Key pair
 	Q3. Explain vCPU
-	Q4. Explain EC2 pricing concept - three types
+	Q4. Explain EC2 pricing models - three types of instances
 	Q5. Explain EC2 and Auto Scaling
 	Q6. Steps to Create EC2 instance and host a static website
-	Q7. How can we access ec2 instance - instance connect, ssh access
+	Q7. How can we access ec2 instance - two types
 
-  Security Group
+  Security Group 	✅
 	Q1. Explain security group
 	Q2. Explain inbound rules and outbound rules
 	Q3. Explain relationship b/w instance and SG
@@ -40,6 +45,48 @@ AWS Notes Questions
 	Q6. Is there ssh best practice?
 	Q7. Explain vpc scope of SG
 	Q8. Explain SG references
+
+
+-----------
+
+4. EBS
+	Q1. Explain EBS and usage
+	Q2. Explain features:
+		- Block storage
+		- Persistent
+		- Relation with AZ
+		- Multiple volumes
+		- Snapshot
+	Q3. Explain ec2 instance store and compare with EBS
+	Q4. Explain Data lifecycle manager
+
+5. ELB
+	Q1. Explain EBS
+	Q2. Which OSI layer in works?
+	Q3. Give three benefits of ALB
+	Q4. Explain listener and target group
+	Q5. Explain ELB and health checks
+	Q6. Give three types of LB
+	Q7. Setup of LB and Security group
+	Q8. LB and Auto scaling
+	Q9. Is ALB single point of failure?
+
+6. ASG
+	Q1. Explain ASG and working 
+	Q2. Explain scaling policy
+	Q3. Explain launch template
+	Q4. Compute scaling vs db scaling problem
+
+
+-----------
+
+
+7. S3
+	Q1. Explain S3 and its usage
+	Q2. 
+
+
+
 
 
 
