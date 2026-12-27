@@ -49,9 +49,9 @@ AWS Notes Questions
 
 -----------
 
-4. EBS
+4. EBS 		 		✅		
 	Q1. Explain EBS and usage
-	Q2. Explain features:
+	Q2. Explain features
 		- Block storage
 		- Persistent
 		- Relation with AZ
@@ -61,14 +61,14 @@ AWS Notes Questions
 	Q4. Explain Data lifecycle manager
 
 5. ELB
-	Q1. Explain EBS
+	Q1. Explain ELB
 	Q2. Which OSI layer in works?
 	Q3. Give three benefits of ALB
 	Q4. Explain listener and target group
 	Q5. Explain ELB and health checks
 	Q6. Give three types of LB
 	Q7. Setup of LB and Security group
-	Q8. LB and Auto scaling
+	Q8. ELB and Auto scaling
 	Q9. Is ALB single point of failure?
 
 6. ASG
@@ -197,12 +197,36 @@ AWS Notes Questions
 
 13. AWS Route 53
 	Q1. What is route 53
-	Q2. 
+	Q2. What does route 53 actually provides in context of dns resolution flow
+	Q3. Explain 4 features of route 53
+	Q4. Explain hosted zone and its types
+	Q5. Explain dns record
+		- Record types:
+		- A
+		- AAAA
+		- CNAME
+		- Alias
+	Q6. Give Route 53 + ALB architecture
+	Q7. Explain types of routing
+		- Simple
+		- Weighted
+		- Latency
+	Q8. Explain dns ttl and its purpose
+	Q9. Explain domain registration in route 53
+	Q10. Explain steps to configure route 53 (demo)
 
 
+14. AWS Cloudfront CDN
+	Q1. Explain cloudfront and its purpose
+	Q2. Explain 
+		- edge locations
+		- origin
+		- ttl - tradeoff b/w long vs short ttl
+		- invalidation request
+	Q3. Explain cloudfront distribution and architecture
 
 
-
+-------
 
 
 

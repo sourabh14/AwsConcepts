@@ -771,7 +771,7 @@ Block vs. File vs. Object Storage
 			It is useful when you need very high throughput or low latency and don't need HTTP-level routing.
 
 		- Gateway Load Balancer (GWLB)
-			Used for deploying and scaling network virtual appliances, such as firewalls and inspection systems.
+			Used for deploying and scaling network virtual appliances, such as firewalls and inspection systems
 
 	Load Balancer and Security Groups
 		- You can use separate Security Groups:
@@ -2217,6 +2217,7 @@ S3 Advanced Concepts
 		- When you create a Route 53 hosted zone for myapp.com, AWS gives you a set of authoritative nameservers, such as:
 			ns-123.awsdns-45.com
 			ns-678.awsdns-90.net
+
 		- You configure your domain's delegation at the registrar so that the .com TLD knows:
 			"For myapp.com, ask these Route 53 nameservers."
 
@@ -2252,7 +2253,7 @@ S3 Advanced Concepts
 
 	Route 53 Hosted Zone
 	--------------------
-		- A Hosted Zone contains the DNS records for a domain.
+		- Hosted Zone is a container that stores DNS records for a domain name
 			For example: Hosted Zone: example.com
 				Records:
 				├── www.example.com
@@ -2262,14 +2263,14 @@ S3 Advanced Concepts
 
 		- two main types.
 			- Public Hosted Zone: Used for domains accessible from the public internet.
-			- Private Hosted Zone: Used for DNS resolution inside a VPC. This is useful for internal service discovery.
+			- Private Hosted Zone: Used for DNS resolution inside a VPC. This is useful for internal service discovery
 
 	DNS Records
 	-----------
-		- A Route 53 hosted zone contains DNS records.
-		- A record Maps a domain to an IPv4 address.
-			- AAAA record: Maps a domain to an IPv6 address.
-			- CNAME : Maps one domain name to another domain name. www.example.com -> app.example.com
+		- A record Maps a domain to an IPv4 address. 
+			- A	record: Maps domain to IPv4 address (example.com → 1.2.3.4)
+			- AAAA record: Maps a domain to an IPv6 address (example.com → IPv6)
+			- CNAME : Maps one domain name to another domain name. (www.example.com -> app.example.com)
 			- Alias: An Alias record lets you point a domain to AWS resources such as:
 					ALB
 					CloudFront
@@ -2379,9 +2380,9 @@ S3 Advanced Concepts
 
 	Intro:
 	------
-		- AWS's Content Delivery Network (CDN).
-		- Cache content closer to users so they can access it faster.
-		- CloudFront is especially useful for static assets.	
+		- AWS's Content Delivery Network (CDN)
+		- Cache content closer to users so they can access it faster
+		- CloudFront is especially useful for static assets
 
 	Edge Location
 	-------------
