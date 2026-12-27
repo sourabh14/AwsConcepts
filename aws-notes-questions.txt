@@ -83,29 +83,121 @@ AWS Notes Questions
 
 7. S3
 	Q1. Explain S3 and its usage
+	Q2. Explain objects and buckets
+	Q3. Explain object key-value pair
+	Q4.	Explain object naming and bucket naming uniqueness
+	Q4. Explain s3 scope - region or AZ?
+	Q5. Explain S3 access control
+		- Default settings
+		- Two Ways to grant access to s3 bucket
+		- Case study - accidently giving access
+		- Explain Block public access
+		- BPA scope
+		- Four settings, Best practice
+		- object ownership and Bucket owner enforced
+	Q6. Explain s3 versioning, how to enable it
+	Q7. Explain s3 encryption techniques
+	Q8. Explain s3 scalability
+		- Max bucket size
+		- Max no of objects per bucket
+		- Max size of single object
+	Q9. Explain storage classes
+		- Frequent access: Standard vs Intellignet tiering
+		- Infrequent access: Standard IA vs One zone IA
+		- Glacier class: Glacier IA, vs Flexible retrieval, deep archive
+		- Charge is based on what. Whats early deletion charge
+	Q10. Explain s3 replication, SRR vs CRR
+	Q11. Explain what is AWS snow family
+
+	S3 Advanced Concepts
+	Q12. Explain s3 lifecycle rules
+	Q13. Explain Access control policies
+		- IAM policy in context of S3 bucket
+		- S3 Buckety policy
+		- How do both work together
+	Q14. Explain S3 Access point and usecase
+	Q15. Explain S3 encryption
+		- SSE-S3, 
+		- SSE-KMS
+		- DSSE-KMS
+		- SSE-C
+	Q16. Explain Deletion
+		- Deletion on versioning enabled bucket
+		- MFA Delete
+	Q17. Explain object lock and its usage
+	Q18. Explain s3 performance numbers:
+		- prefix based
+		- latency
+		- post/copy operations per second
+		- get operaations per second
+		- multipart upload. File size
+	Q19. Explain event notification
+		- usage example
+		- notification destinations
+	Q20. Explain S3 and CORS
+
+-------
+
+8. RDS
+	Q1. Explain rds
+	Q2. What features does rds provides
+	Q3. What is rds endpoint
+	Q4. How does rds provides high availability
+	Q5. Explain read replicas
+	Q6. Explain automated backups and snapshots
+	Q7. How to control network traffic to rds instance
+	Q8. Is rds serverless?
+
+9. AWS Aurora
+	Q1. Explain aurora 
+	Q2. What is the usecase of using aurora
+	Q3. Explain aurora replication
+	Q4. Explain aurora cluster architecture. Compare it with traditional RDS multi-AZ
+	Q5. Explain aurora auto scaling
+
+10. AWS DynamoDB
+	Q1. Explain dynamodb and usecase
+	Q2. Explain table structure
+	Q3. Explain primary key concept
+	Q4. Explain partition key and what constitutes a good partition key
+	Q5. What is the design thinking for nosql/dynamodb? How is it different from sql thinking
+	Q6. Explain dynamodb features:
+		- performance
+		- horizontal scaling
+		- global tables
+		- capacity modes
+		- serverless
+		- dynamodb streams
+		- ttl
+		- query vs scan
+
+11. AWS Lambda
+	Q1. Explain aws lambda
+	Q2. Explain ec2 vs lambda
+	Q3. What does serverless mean
+	Q4. Explain lambda features
+		- supported runtimes
+		- event-driven. Give example
+		- short-lived tasks, max execution duration
+		- scheduled trigger
+		- cold start vs warm start
+		- stateless
+		- pricing
+
+
+-------
+
+
+12. AWS Cloudformation IAC
+	Q1. Explain cloudformation
+	Q2. Explain what is cloudformation stack
+	Q3. Is there drift detection in cloudformation?
+	Q4. What are benefits of using cloudformation?
+
+
+13. AWS Route 53
+	Q1. What is route 53
 	Q2. 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

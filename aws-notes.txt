@@ -960,7 +960,12 @@ Demo: Create multiple ec2 instances and put ALB in front
 
 	Buckets and Objects
 	-------------------
-	- S3 doesn't behave like a normal hard disk. You store objects in buckets:
+	- An object is a file and any metadata that describes that file.
+		Object
+		├── Key (name/path)
+		├── Data/content
+		└── Metadata
+	- A bucket is a container for objects.
 			          S3
                       |
                   	Bucket
@@ -969,16 +974,12 @@ Demo: Create multiple ec2 instances and put ALB in front
           ↓           ↓           ↓
        image.jpg   report.pdf   data.json
 
-    - A bucket is a container for objects.
-	- An object is basically:
-		Object
-		├── Key (name/path)
-		├── Data/content
-		└── Metadata
+    
+	
 
 	Key-Value pair 
 	--------------
-		- Each object in a bucket is stored as a key-value pair. 
+		- Each object in a bucket is stored as a key-value pair
 		- Key is the object's name (which may contain / mimicking directory structure). Value is the content of  object
 		- S3 doesn't really have traditional directories in the same sense as Linux.
 			For example:
@@ -986,10 +987,12 @@ Demo: Create multiple ec2 instances and put ALB in front
 			is an object key that contains /.
 			S3 can display this as folders in the console, but conceptually they're part of the object's key.
 
-	Key Naming
-	----------
-		- Object naming: Bucket names must be unique within the applicable AWS partition and naming namespace. 
+	Object Naming and Bucket naming - uniqueness
+	--------------------------------------------
+		- Object naming: object names (keys) must be unique within a single bucket
 		- An object key only needs to be unique within its bucket for a given versioning context; different buckets can contain the same key
+		- Bucket names must be unique within the applicable AWS partition and naming namespace. 
+		
 
 		Key prefix
 		----------
@@ -1023,6 +1026,14 @@ Demo: Create multiple ec2 instances and put ALB in front
 		- By default, S3 is designed to keep your data private unless you explicitly grant access.
 		- If you open object url you will get access denied by default
 
+		- An S3 bucket can grant access through two mechanisms:
+			1. ACL (Access Control List): 
+				Grants permissions directly to users or groups, such as everyone on the internet.
+			2. Bucket Policy: 
+				Uses JSON-based policies to grant permissions to AWS accounts, IAM users, services, or the public.
+		- Prefer Bucket Policies over ACLs
+
+
 		Enabling public read-only access for objects in s3 bucket
 		---------------------------------------------------------
 			- Bucket -> Permissions -> Uncheck block public access 
@@ -1042,14 +1053,43 @@ Demo: Create multiple ec2 instances and put ALB in front
 
 			- Go to object -> Open object url
 
-		Blocking public access
-		----------------------
-			- The four Block Public Access settings are:
-				Setting						What it protects against
-				BlockPublicAcls				New public ACLs
-				IgnorePublicAcls			Public permissions granted through ACLs
-				BlockPublicPolicy			New bucket or access point policies considered public
-				RestrictPublicBuckets		Restricts access to buckets with public policies, including certain cross-account access
+		Case study: Accidentally making policies
+		----------------------------------------
+			Imagine your company has an S3 bucket containing customer documents.
+
+			An admin wants to make product images publicly accessible so the frontend application can display them.
+
+			They create this bucket policy:
+			{
+			  "Version": "2012-10-17",
+			  "Statement": [
+			    {
+			      "Effect": "Allow",
+			      "Principal": "*",
+			      "Action": "s3:GetObject",
+			      "Resource": "arn:aws:s3:::company-data/*"
+			    }
+			  ]
+			}
+
+			- company-data/* applies to all objects in the bucket.
+			- The admin intended to expose only product images, but accidentally exposed customer documents too.
+
+			- Block Public Access acts as a safety net. Even an authorized administrator cannot accidentally expose the bucket publicly when the relevant protections are enabled.
+
+
+		Blocking Public Access (BPA) Settings
+		-------------------------------------
+			- Block Public Access helps to set up centralized controls to limit public access to their S3 resources. It prevents these accidental configurations from exposing your data.
+			- BPA provides four settings. These settings are independent and can be used in any combination. 
+			- Each setting can be applied to a bucket, or an account or to organization level. If the settings at each level differ, then S3 applies most restrictive combination.
+
+			- The four BPA settings are:
+				Setting						What it does
+				1. BlockPublicAcls			Blocks creation of new public ACLs
+				2. IgnorePublicAcls			Ignores existing public ACL permissions
+				3. BlockPublicPolicy		Blocks creation of new public bucket policies
+				4. RestrictPublicBuckets	Restricts access when a public bucket policy exists
 
 			- Best practice: Keep all four enabled unless you have a specific, reviewed requirement for public access.
 
@@ -1194,10 +1234,31 @@ S3 Advanced Concepts
 	IAM policies vs. S3 bucket policies
 	-----------------------------------
 		- IAM policy — permissions attached to an identity
-			- An IAM policy is attached to a user, group, or role and specifies what that identity can do.
+			- An IAM policy defines what an IAM identity (user, group, or role) is allowed to do on AWS resources.
+			- It is an identity-based policy.
 			- This is the typical approach when an AWS application needs access to S3. Attach a role to the application rather than hardcoding access keys.
 
-		- Bucket policy — permissions attached to the bucket
+			Eg:
+				- suppose you have an IAM role called DeveloperRole and you want it to read files from an S3 bucket.
+				- You attach the following IAM policy to that role:
+					{
+					  "Version": "2012-10-17",
+					  "Statement": [
+					    {
+					      "Effect": "Allow",
+					      "Action": [
+					        "s3:GetObject"
+					      ],
+					      "Resource": "arn:aws:s3:::my-app-bucket/*"
+					    }
+					  ]
+					}
+				- What does this mean?
+					- The DeveloperRole can read objects from my-app-bucket.
+					- It cannot upload or delete objects.
+					- The permission applies to the IAM identity to which the policy is attached.
+
+		- S3 Bucket policy — permissions attached to the bucket
 			- A bucket policy is a resource-based policy attached directly to an S3 bucket. 
 			- It specifies which principals can perform which actions on that bucket or its objects.
 			- you can use a bucket policy to:
@@ -1206,7 +1267,10 @@ S3 Advanced Concepts
 				- Deny requests that don't use HTTPS.
 				- Allow public read access for a deliberately public website, if public access controls permit it.
 
-		- Exam tip: Cross-account access generally requires the caller's account to authorize the request and the resource-owning account to grant access. Other controls, such as SCPs, permissions boundaries, VPC endpoint policies and KMS key policies, can also affect the result.
+		- Exam tip: For access within the same AWS account, an IAM policy granting access is generally sufficient. You don't necessarily need a bucket policy.
+			- For cross-account access, you generally need both:
+			  1. An IAM policy in the caller's account allowing access.
+			  2. A bucket policy in the bucket owner's account allowing that external identity access.
 
 	
 	S3 Access Points
@@ -1216,6 +1280,7 @@ S3 Advanced Concepts
 			- Analytics needs read access to analytics/.
 			- A reporting service needs read access to reports/.
 			- A data-ingestion service needs write access to incoming/.
+		- Without access points, you might manage all these permissions through a single bucket policy, which can become complicated as applications and teams increase.
 		- Instead of managing every application's access through one large bucket policy, you can create separate access points with appropriate policies and network controls.
 		- Access point policies work alongside the underlying bucket policy; they do not independently override it.
 		- Exam shortcut: Simplify access management for different applications sharing a dataset → S3 Access Points.
@@ -1260,9 +1325,13 @@ S3 Advanced Concepts
 		- To permanently delete a specific version, you must delete that version ID explicitly.
 
 	 	MFA Delete
+	 		- MFA Delete: force users to generate a code on a device (usually a mobile phone or hardware) before doing important operations on S3
+			• MFA will be required to:
+				• Permanently delete an object version
+				• Suspend Versioning on the bucket
 			- MFA Delete adds an extra authentication requirement for certain sensitive operations on a versioning-enabled bucket, including permanently deleting an object version and changing the bucket's versioning state.
 
-		Examp pointers:
+		Exam pointers:
 			- Versioning helps recover from accidental overwrites and deletions.
 			- MFA Delete adds protection against certain permanent deletion and versioning changes.
 			- Neither is a complete substitute for independent backups or access restrictions.
@@ -1287,10 +1356,7 @@ S3 Advanced Concepts
 			A financial company must retain audit records for seven years, and even administrators must not be able to delete them during that period.
 			Best fit: S3 Object Lock in Compliance mode, configured with the required retention period.
 
-		- MFA Delete: force users to generate a code on a device (usually a mobile phone or hardware) before doing important operations on S3
-			• MFA will be required to:
-				• Permanently delete an object version
-				• Suspend Versioning on the bucket
+		
 
 
 	S3 performance and large-file uploads
@@ -1331,33 +1397,64 @@ S3 Advanced Concepts
 	
 	CORS and Amazon S3
 	------------------
-		- CORS (Cross-Origin Resource Sharing) allows a browser-based web application hosted on one origin to make permitted requests to resources hosted on another origin. 
-		- S3 lets you configure which origins, HTTP methods, and request headers are allowed for cross-origin browser requests.
-		- An origin consists of three parts:
-			- Scheme — https
-			- Host — myapp.com
-			- Port — 443 for the default HTTPS port
-		- CORS is not authorization. It only controls which cross-origin browser requests are permitted.
-			For example, if your CORS configuration allows GET from https://myapp.com but the bucket is private and the request has no valid authorization, S3 can still return 403 Access Denied.
 
-		Why do we need CORS
-		-------------------
-			- Imagine you build a React frontend and store user images in S3.
-				React frontend : https://myapp.com
-				Amazon S3 bucket : https://myapp-files.s3.amazonaws.com
-				These are different origins because their hostnames differ.
-			- By default, browsers restrict JavaScript from reading responses from another origin unless the cross-origin request is permitted. 
-			- The request might even reach S3, but the browser will not let your JavaScript use the response if the required CORS checks fail.
+		CSRF Attack
+		-----------
+			- Suppose you are logged into mybank.com, and you visit evil.com.
+			- evil.com is trying to access response from bank account balance. It executes js code:
+				fetch("https://mybank.com/account/balance")
+					.then(response => response.text())
+					.then(data => {
+						console.log(data);
+					});
+			- evil.com's JavaScript cannot read or touch mybank.com's cookies
+			- But evil.com can ask the browser to make a request to mybank.com (for example, submitting a hidden form or firing a fetch). 
+			- Browsers automatically attach session cookies to matching requests. When that request heads to mybank.com, the browser itself checks its own cookie jar for mybank.com and may decide to include mybank.com's cookie—still without ever handing that cookie to evil.com.
+			- This is called cross-origin response reading
+			- CSRF is about triggering an unintended state-changing request (like POST /transfer or changing an email) where the attacker doesn't care about reading the response—the damage is already done when the server executes it.
+
+		Same origin policy (SOP):
+		-------------------------
+			- An origin consists of three parts:
+				- Scheme (protocol) — https
+				- Host (domain name) — myapp.com
+				- Port — 443 for the default HTTPS port
+			- The browser by default follows a security mechanism called the Same-Origin Policy (SOP).
+			- JavaScript running on one origin cannot freely read responses from another origin.
+			- Even if evil.com manages to send a fetch() request to https://mybank.com/account/balance with your cookie attached, mybank.com's server still processes it and sends back a reply, CORS (Cross-Origin Resource Sharing) is the rulebook your browser checks before handing that reply to evil.com's JavaScript.
+			- Unless mybank.com explicitly responds with headers allowing evil.com and permitting credentials (like cookies), the browser blocks evil.com from reading the response body.
+
+
+		CORS
+		-----
+			- CORS (Cross-Origin Resource Sharing) allows a browser-based web application hosted on one origin to make permitted requests to resources hosted on another origin. 
+			- It is like Controlled permission slip
+			- When evil.com makes a cross-origin fetch() to mybank.com, the browser looks at mybank.com's response headers
+				Access-Control-Allow-Origin, 
+				Access-Control-Allow-Credentials
+			- Only if those headers explicitly allow evil.com does the browser let evil.com's JavaScript read the response.
+
+		S3 and CORS
+		-----------
+			- Usecase:
+				- Imagine you build a React frontend and store user images in S3.
+					React frontend : https://myapp.com
+					Amazon S3 bucket : https://myapp-files.s3.amazonaws.com
+					These are different origins because their hostnames differ.
+				- The request might even reach S3, but the browser will not let your JavaScript use the response if the required CORS checks fail.
+			- S3 lets you configure which origins, HTTP methods, and request headers are allowed for cross-origin browser requests.
 			- S3 CORS configuration lets the bucket return the appropriate headers so the browser can allow the response to be used by your frontend.
 
-		CORS working
-		------------
+	
+
+		CORS working with S3
+		--------------------
 			- Suppose your React application at https://myapp.com wants to upload a profile image directly to S3.
-			1. The browser sends a cross-origin request to S3, including an Origin header.
-			2. For certain requests, the browser first sends a preflight OPTIONS request to ask whether the origin, method, and headers are allowed.
+			1. The browser sends a cross-origin request to S3, including an Origin header
+			2. For certain requests, the browser first sends a preflight OPTIONS request to ask whether the origin, method, and headers are allowed
 			3. S3 checks the bucket's CORS rules.
 			4. S3 returns the relevant CORS response headers if a rule matches.
-			5. The browser allows or blocks the frontend from accessing the response based on the CORS checks.
+			5. The browser allows or blocks the frontend from accessing the response based on the CORS checks
 
 			You can configure the bucket's CORS rules like this:
 
@@ -1368,7 +1465,7 @@ S3 Advanced Concepts
 				    "AllowedOrigins": [ 		// Which website origins may make permitted cross-origin requests
 				      "https://myapp.com"
 				    ],
-				    "AllowedMethods": [ 		// Which HTTP methods are allowed, such as GET, PUT, POST, DELETE, and HEAD
+				    "AllowedMethods": [ 		// Which HTTP methods are allowed
 				      "GET",
 				      "PUT"
 				    ],
@@ -1486,7 +1583,7 @@ S3 Advanced Concepts
 	RDS Snapshots
 	-------------
 		- You can also manually create an RDS snapshot.
-		- Snapshots can be used to restore a database or create another database instance from the snapshot.
+		- Snapshots can be used to restore a database or create another database instance from the snapshot
 
 	Security
 	--------
@@ -1553,6 +1650,7 @@ S3 Advanced Concepts
 		Aurora
 		├── Aurora MySQL-Compatible
 		└── Aurora PostgreSQL-Compatible
+
 	- Aurora often makes more sense when you need higher scale, availability, and AWS-managed database capabilities and are 
 		willing to pay more than a standard RDS engine.
 
@@ -1563,7 +1661,7 @@ S3 Advanced Concepts
 		                   |
 		        ┌──────────┼──────────┐
 		        ↓          ↓          ↓
-		      AZ-a       AZ-b       AZ-c
+		      AZ-a       AZ-b        AZ-c
 		       |           |           |
 		     Storage     Storage     Storage
 		        \           |          /
@@ -1575,10 +1673,14 @@ S3 Advanced Concepts
 	Aurora Cluster : Reader + Writer
 	--------------------------------
 		- An Aurora database usually consists of a cluster.
+			- One Writer instance – Handles read and write operations.
+			- One or more Reader instances – Primarily handle read operations. (This is called Read Scaling.)
+			
 			Aurora Cluster
 			├── Writer instance
 			├── Reader instance
 			└── Reader instance
+		
 		- The reader instances can be used to handle read traffic.
 
 	Aurora vs RDS Multi-AZ
@@ -1599,8 +1701,8 @@ S3 Advanced Concepts
 		| Main purpose               | HA/failover          | HA + performance/scalability    |
 		| Read replicas              | Separate feature     | Built into cluster architecture |
 		| Shared distributed storage | No                   | Yes                             |
-		| Multi-AZ storage           | ✅                    | ✅                               |
-		| Read scaling               | Limited with standby | ✅ Readers                       |
+		| Multi-AZ storage           | ✅                   | ✅                              |
+		| Read scaling               | Limited with standby | ✅ Readers                      |
 
 
 	Aurora Auto Scaling
@@ -1688,6 +1790,8 @@ S3 Advanced Concepts
 			      ↓
 			Build table
 
+	Dynamodb features:
+
 	DynamoDB is very fast
 	---------------------
 		- single-digit millisecond performance at scale for many common access patterns.
@@ -1730,8 +1834,8 @@ S3 Advanced Concepts
 				You don't want to manage capacity
 				Workload is intermittent
 		- Provisioned
-			- You specify expected read/write capacity.
-			- Useful when traffic is predictable.
+			- You specify expected read/write capacity
+			- Useful when traffic is predictable
 
 	DynamoDB is serverless
 	----------------------
@@ -1818,6 +1922,7 @@ S3 Advanced Concepts
 	Intro:
 	------
 		- AWS Lambda is a serverless compute service that runs your code without you managing servers.
+		- You upload your code, and AWS runs it when an event or request triggers it.
 		- EC2 vs Lambda
 
 			With EC2:
@@ -1927,20 +2032,26 @@ S3 Advanced Concepts
 
 	Lambda and cold starts
 	----------------------
-		- Suppose the function hasn't been used recently.
+		- Suppose the function hasn't been used recently, and AWS doesn't have a ready execution environment available.
 
 			A request arrives:
 
-			Request
+			Request (An event triggers the Lambda function.)
 			  ↓
-			Create execution environment
+			Create execution environment (AWS prepares an isolated environment to execute your function.)
 			  ↓
-			Initialize runtime
+			Initialize runtime (Loads the language runtime (Java, Python, Node.js, etc.) and initializes your function.)
 			  ↓
 			Run function
 
-		- That initialization can add latency.
+		- The time spent preparing the execution environment and initializing the runtime adds extra latency.
 		- This is called a cold start.
+
+
+		Warm start
+		- Suppose another request arrives while AWS still has the initialized execution environment available.
+		- AWS can reuse that environment instead of creating and initializing a new one.
+		- This is called a warm start.
 
 	Lambda is stateless
 	-------------------
@@ -2095,6 +2206,8 @@ S3 Advanced Concepts
 		   │
 		   ▼
 		Browser connects to IP
+
+	- Authoritative DNS Server is the server that holds the actual DNS records for a domain. 
 
 
 	Route 53 and DNS hosting
