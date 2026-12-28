@@ -965,7 +965,7 @@ Demo: Create multiple ec2 instances and put ALB in front
 		├── Key (name/path)
 		├── Data/content
 		└── Metadata
-	- A bucket is a container for objects.
+	- A bucket is a container for objects
 			          S3
                       |
                   	Bucket
@@ -975,8 +975,6 @@ Demo: Create multiple ec2 instances and put ALB in front
        image.jpg   report.pdf   data.json
 
     
-	
-
 	Key-Value pair 
 	--------------
 		- Each object in a bucket is stored as a key-value pair
@@ -1022,10 +1020,14 @@ Demo: Create multiple ec2 instances and put ALB in front
 
 	S3 access control
 	-----------------
+		Default setting
+		---------------
 		- A very important concept is Block Public Access.
 		- By default, S3 is designed to keep your data private unless you explicitly grant access.
 		- If you open object url you will get access denied by default
 
+		Ways to grant access
+		--------------------
 		- An S3 bucket can grant access through two mechanisms:
 			1. ACL (Access Control List): 
 				Grants permissions directly to users or groups, such as everyone on the internet.
@@ -1082,7 +1084,7 @@ Demo: Create multiple ec2 instances and put ALB in front
 		-------------------------------------
 			- Block Public Access helps to set up centralized controls to limit public access to their S3 resources. It prevents these accidental configurations from exposing your data.
 			- BPA provides four settings. These settings are independent and can be used in any combination. 
-			- Each setting can be applied to a bucket, or an account or to organization level. If the settings at each level differ, then S3 applies most restrictive combination.
+			- Each setting can be applied to a bucket, or an account or to organization level. If the settings at each level differ, then S3 applies most restrictive combination
 
 			- The four BPA settings are:
 				Setting						What it does
@@ -1092,6 +1094,21 @@ Demo: Create multiple ec2 instances and put ALB in front
 				4. RestrictPublicBuckets	Restricts access when a public bucket policy exists
 
 			- Best practice: Keep all four enabled unless you have a specific, reviewed requirement for public access.
+
+		S3 object ownership
+		-------------------
+			- S3 Object Ownership is a bucket-level setting in AWS S3 that determines who owns the objects uploaded to a bucket and who has control over their access permissions.
+			- Bucket owner enforced is an Object Ownership setting that makes the bucket owner automatically own every object in the bucket, regardless of who uploads it.
+			- Eg:
+				Suppose you have an S3 bucket: company-data-bucket
+				- Account A owns the S3 bucket.
+				- Account B uploads a file into that bucket. 
+
+				Account A might not automatically have permission to access or manage the object uploaded by Account B.
+
+				With bucket owner enforced, Account A now has ownership and full control over the object.
+
+
 
 			- SAA scenario
 				A company accidentally adds a bucket policy granting public access. It wants a centralized setting that prevents the bucket from becoming public.
@@ -1129,10 +1146,16 @@ Demo: Create multiple ec2 instances and put ALB in front
 			Store more objects
 			Store even more objects
 
-		- Max size limit - 5 TB. An S3 object can be up to 5 TB. 
+		- Max bucket size: Virtually unlimited (no fixed maximum bucket size)
+		- Max object size - 50 TB. An S3 object can be up to 50 TB. 
+		- Max no of objects per bucket: No limit
 		- For uploads larger than 5 GB, multipart upload is required.
 		- AWS handles the underlying storage infrastructure.
 		- S3 is designed for extremely high durability of stored data.  99.999999999% (11 nines) annual durability.
+		- S3 Standard availability: 99.99%.
+
+		- Durability = Is my data safe? Protection against data loss
+		- Availability = Can I access my data? Protection against downtime
 
 
 	Storage Classes

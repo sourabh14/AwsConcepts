@@ -49,7 +49,7 @@ AWS Notes Questions
 
 -----------
 
-4. EBS 		 		✅		
+4. EBS 		 		✅
 	Q1. Explain EBS and usage
 	Q2. Explain features
 		- Block storage
@@ -60,18 +60,18 @@ AWS Notes Questions
 	Q3. Explain ec2 instance store and compare with EBS
 	Q4. Explain Data lifecycle manager
 
-5. ELB
+5. ELB 				✅
 	Q1. Explain ELB
 	Q2. Which OSI layer in works?
 	Q3. Give three benefits of ALB
 	Q4. Explain listener and target group
 	Q5. Explain ELB and health checks
 	Q6. Give three types of LB
-	Q7. Setup of LB and Security group
+	Q7. Setup of Security group for ELB and EC2
 	Q8. ELB and Auto scaling
 	Q9. Is ALB single point of failure?
 
-6. ASG
+6. ASG 				✅
 	Q1. Explain ASG and working 
 	Q2. Explain scaling policy
 	Q3. Explain launch template
@@ -84,10 +84,10 @@ AWS Notes Questions
 7. S3
 	Q1. Explain S3 and its usage
 	Q2. Explain objects and buckets
-	Q3. Explain object key-value pair
+	Q3. Explain key-value pair
 	Q4.	Explain object naming and bucket naming uniqueness
-	Q4. Explain s3 scope - region or AZ?
-	Q5. Explain S3 access control
+	Q5. Explain s3 scope - region or AZ?
+	Q6. Explain S3 access control
 		- Default settings
 		- Two Ways to grant access to s3 bucket
 		- Case study - accidently giving access
@@ -95,46 +95,49 @@ AWS Notes Questions
 		- BPA scope
 		- Four settings, Best practice
 		- object ownership and Bucket owner enforced
-	Q6. Explain s3 versioning, how to enable it
-	Q7. Explain s3 encryption techniques
-	Q8. Explain s3 scalability
+	Q7. Explain s3 versioning, how to enable it
+	Q8. Name two types of s3 encryption techniques
+	Q9. Explain s3 scalability
 		- Max bucket size
+		- Max object size
 		- Max no of objects per bucket
-		- Max size of single object
-	Q9. Explain storage classes
+		- Single put operation max size
+		- annual durability number
+		- availability number
+	Q10. Explain storage classes
 		- Frequent access: Standard vs Intellignet tiering
 		- Infrequent access: Standard IA vs One zone IA
 		- Glacier class: Glacier IA, vs Flexible retrieval, deep archive
 		- Charge is based on what. Whats early deletion charge
-	Q10. Explain s3 replication, SRR vs CRR
-	Q11. Explain what is AWS snow family
+	Q11. Explain s3 replication, SRR vs CRR
+	Q12. Explain what is AWS snow family
 
-	S3 Advanced Concepts
-	Q12. Explain s3 lifecycle rules
-	Q13. Explain Access control policies
+S3 Advanced Concepts
+	Q13. Explain s3 lifecycle rules
+	Q14. Explain Access control policies
 		- IAM policy in context of S3 bucket
 		- S3 Buckety policy
 		- How do both work together
-	Q14. Explain S3 Access point and usecase
-	Q15. Explain S3 encryption
+	Q15. Explain S3 Access point and usecase
+	Q16. Explain S3 encryption
 		- SSE-S3, 
 		- SSE-KMS
 		- DSSE-KMS
 		- SSE-C
-	Q16. Explain Deletion
+	Q17. Explain Deletion
 		- Deletion on versioning enabled bucket
 		- MFA Delete
-	Q17. Explain object lock and its usage
-	Q18. Explain s3 performance numbers:
+	Q18. Explain object lock and its usage
+	Q19. Explain s3 performance numbers:
 		- prefix based
 		- latency
 		- post/copy operations per second
 		- get operaations per second
 		- multipart upload. File size
-	Q19. Explain event notification
+	Q20. Explain event notification
 		- usage example
 		- notification destinations
-	Q20. Explain S3 and CORS
+	Q21. Explain S3 and CORS
 
 -------
 
@@ -228,7 +231,11 @@ AWS Notes Questions
 
 -------
 
-
+15. AWS VPC 
+	Q1. Explain vpc
+	Q2. What is its purpose
+	Q3. What do we actually do when we create a vpc?
+	Q4. 
 
 
 
