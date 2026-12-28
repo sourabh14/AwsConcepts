@@ -1173,6 +1173,118 @@ Demo: Create multiple ec2 instances and put ALB in front
 		| Glacier Flexible Retrieval | Long-term archive             | Retrieval: minutes–hours; min. 90 days            | Backup archives, compliance data    |
 		| Glacier Deep Archive       | Very long-term archive        | Lowest cost; retrieval takes hours; min. 180 days | Regulatory records, old backups     |
 
+		1. S3 Standard
+			- Best for: Frequently accessed data.
+			- Important: Default storage class; immediate access.
+			- Examples: Website files, active application data.
+		2. S3 Intelligent-Tiering
+			- Best for: Data with unknown or changing access patterns.
+			- Important: Automatically moves data between access tiers to optimize cost.
+			- Examples: User files, unpredictable workloads.
+		
+		3. S3 Standard-IA (Infrequent Access)
+			- Best for: Infrequently accessed data.
+			- Important:
+			  - Immediate access.
+			  - Minimum storage duration: 30 days.
+			- Examples: Backups, older reports.
+		4. S3 One Zone-IA
+			- Best for: Infrequently accessed, re-creatable data.
+			- Important:
+			  - Stores data in a single Availability Zone.
+			  - Cheaper than Standard-IA.
+			  - Minimum storage duration: 30 days.
+			- Examples: Secondary backups, thumbnails.
+		
+		5. S3 Glacier Instant Retrieval
+			- Best for: Archived data that occasionally needs quick access.
+			- Important:
+			  - Millisecond retrieval.
+			  - Minimum storage duration: 90 days.
+			- Examples: Medical images, archived media.
+		6. S3 Glacier Flexible Retrieval
+			- Best for: Long-term archival data.
+			- Important:
+			  - Retrieval takes minutes to hours, depending on retrieval option.
+			  - Minimum storage duration: 90 days.
+			- Examples: Backup archives, compliance data.
+		7. S3 Glacier Deep Archive
+			- Best for: Very long-term archival data.
+			- Important:
+			  - Lowest storage cost.
+			  - Retrieval takes hours.
+			  - Minimum storage duration: 180 days.
+			- Examples: Regulatory records, old backups.
+
+
+	S3 pricing - Factors
+	---------------------
+		- 7 major pricing factors.
+
+		1. Storage used (GB per month)
+			- You pay for the amount of data stored in S3.
+			- Pricing depends on the storage class.
+			- Different storage classes have different per-GB storage costs.
+			- Example: S3 Standard costs more per GB than S3 Glacier Deep Archive.
+		
+		2. Number and type of requests
+			S3 charges for certain API requests made against your bucket.
+			Examples:
+			- PUT – Upload an object.
+			- GET – Download/read an object.
+			- LIST – List objects in a bucket.
+			- COPY – Copy an object.
+			- DELETE – Free of request charges.
+			Important:
+			- Charges depend on the request type and number of requests.
+			- Generally, PUT/COPY/POST/LIST requests have different pricing from GET requests.
+		
+		3. Data transfer (network traffic)
+			- Uploading data from the internet to S3: Generally free.
+			- Downloading data from S3 to the internet: Charges may apply.
+			- Data transfer between AWS services in the same Region: Generally free.
+			- Cross-Region data transfer: Charges apply.
+		
+		4. Data retrieval
+			Some storage classes charge separately when you retrieve data.
+			Storage class	Retrieval charges
+			S3 Standard	No
+			Intelligent-Tiering	No (standard retrieval)
+			Standard-IA	Yes
+			One Zone-IA	Yes
+			Glacier Instant Retrieval	Yes
+			Glacier Flexible Retrieval	Yes
+			Glacier Deep Archive	Yes
+			For example:
+			- Storing a file in Glacier Deep Archive is cheap.
+			- Retrieving that file incurs retrieval charges.
+		
+		5. Minimum storage duration / Early deletion
+			Some storage classes have minimum storage duration requirements.
+			Storage class	Minimum duration
+			Standard-IA	30 days
+			One Zone-IA	30 days
+			Glacier Instant Retrieval	90 days
+			Glacier Flexible Retrieval	90 days
+			Glacier Deep Archive	180 days
+			Example: 
+				Suppose you store an object in Glacier Deep Archive and delete it after 30 days.
+				You may still be charged for the remaining 150 days of the minimum storage duration. This is called Early deletion charge
+		
+		6. Monitoring and automation charges
+			- S3 Intelligent-Tiering charges a small monthly monitoring and automation fee per object.
+			- This is because S3 monitors access patterns and automatically moves objects between tiers.
+			- Standard retrievals and automatic tier transitions don't have separate retrieval or tiering charges.
+		
+		7. Additional S3 features
+			Some optional features incur additional charges.
+			Examples:
+			- S3 Replication (Cross-Region Replication).
+			- S3 Inventory.
+			- S3 Storage Lens.
+			- S3 Transfer Acceleration.
+			- S3 Select.
+
 
 	S3 vs EBS
 	---------

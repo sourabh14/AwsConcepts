@@ -108,7 +108,14 @@ AWS Notes Questions
 		- Frequent access: Standard vs Intellignet tiering
 		- Infrequent access: Standard IA vs One zone IA
 		- Glacier class: Glacier IA, vs Flexible retrieval, deep archive
-		- Charge is based on what. Whats early deletion charge
+	Q11. What are factors affecting s3 pricing
+		- Storage
+		- Requests
+		- Data transfer
+		- Retrieval
+		- Min storage duration
+		- Monitoring and automation
+		- Additional features
 	Q11. Explain s3 replication, SRR vs CRR
 	Q12. Explain what is AWS snow family
 
