@@ -81,7 +81,7 @@ AWS Notes Questions
 -----------
 
 
-7. S3
+7. S3 				✅
 	Q1. Explain S3 and its usage
 	Q2. Explain objects and buckets
 	Q3. Explain key-value pair
@@ -107,7 +107,7 @@ AWS Notes Questions
 	Q10. Explain storage classes
 		- Frequent access: Standard vs Intellignet tiering
 		- Infrequent access: Standard IA vs One zone IA
-		- Glacier class: Glacier IA, vs Flexible retrieval, deep archive
+		- Glacier class: Glacier IA, vs Flexible retrieval vs Deep archive
 	Q11. What are factors affecting s3 pricing
 		- Storage
 		- Requests
@@ -119,7 +119,7 @@ AWS Notes Questions
 	Q11. Explain s3 replication, SRR vs CRR
 	Q12. Explain what is AWS snow family
 
-S3 Advanced Concepts
+S3 Advanced Concepts ✅
 	Q13. Explain s3 lifecycle rules
 	Q14. Explain Access control policies
 		- IAM policy in context of S3 bucket
@@ -137,9 +137,7 @@ S3 Advanced Concepts
 	Q18. Explain object lock and its usage
 	Q19. Explain s3 performance numbers:
 		- prefix based
-		- latency
-		- post/copy operations per second
-		- get operaations per second
+		- latency - post/ get calls
 		- multipart upload. File size
 	Q20. Explain event notification
 		- usage example
@@ -148,27 +146,27 @@ S3 Advanced Concepts
 
 -------
 
-8. RDS
+8. RDS 				✅
 	Q1. Explain rds
 	Q2. What features does rds provides
 	Q3. What is rds endpoint
 	Q4. How does rds provides high availability
 	Q5. Explain read replicas
 	Q6. Explain automated backups and snapshots
-	Q7. How to control network traffic to rds instance
+	Q7. Explain security in rds 
 	Q8. Is rds serverless?
 
-9. AWS Aurora
+9. AWS Aurora 		✅
 	Q1. Explain aurora 
 	Q2. What is the usecase of using aurora
 	Q3. Explain aurora replication
 	Q4. Explain aurora cluster architecture. Compare it with traditional RDS multi-AZ
 	Q5. Explain aurora auto scaling
 
-10. AWS DynamoDB
+10. AWS DynamoDB 	✅
 	Q1. Explain dynamodb and usecase
 	Q2. Explain table structure
-	Q3. Explain primary key concept
+	Q3. Explain primary key concept, types of PK
 	Q4. Explain partition key and what constitutes a good partition key
 	Q5. What is the design thinking for nosql/dynamodb? How is it different from sql thinking
 	Q6. Explain dynamodb features:
@@ -181,8 +179,8 @@ S3 Advanced Concepts
 		- ttl
 		- query vs scan
 
-11. AWS Lambda
-	Q1. Explain aws lambda
+11. AWS Lambda 		✅
+	Q1. Explain aws lambda and its working
 	Q2. Explain ec2 vs lambda
 	Q3. What does serverless mean
 	Q4. Explain lambda features
@@ -192,20 +190,17 @@ S3 Advanced Concepts
 		- scheduled trigger
 		- cold start vs warm start
 		- stateless
-		- pricing
-
+		- pricing factors
 
 -------
 
-
-12. AWS Cloudformation IAC
+12. AWS Cloudformation IAC 	✅
 	Q1. Explain cloudformation
 	Q2. Explain what is cloudformation stack
 	Q3. Is there drift detection in cloudformation?
 	Q4. What are benefits of using cloudformation?
 
-
-13. AWS Route 53
+13. AWS Route 53	✅
 	Q1. What is route 53
 	Q2. What does route 53 actually provides in context of dns resolution flow
 	Q3. Explain 4 features of route 53
@@ -225,24 +220,45 @@ S3 Advanced Concepts
 	Q9. Explain domain registration in route 53
 	Q10. Explain steps to configure route 53 (demo)
 
-
-14. AWS Cloudfront CDN
+14. AWS Cloudfront CDN 	✅
 	Q1. Explain cloudfront and its purpose
 	Q2. Explain 
 		- edge locations
 		- origin
 		- ttl - tradeoff b/w long vs short ttl
 		- invalidation request
-	Q3. Explain cloudfront distribution and architecture
-
+	Q3. Explain cloudfront distribution 
+	Q4. Explain aws architecture involving cloudfront
 
 -------
 
 15. AWS VPC 
-	Q1. Explain vpc
+	Q1. Explain VPC
 	Q2. What is its purpose
 	Q3. What do we actually do when we create a vpc?
-	Q4. 
+	Q4. What is its scope? regin/AZ
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

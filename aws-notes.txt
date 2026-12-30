@@ -1206,7 +1206,7 @@ Demo: Create multiple ec2 instances and put ALB in front
 			- Best for: Long-term archival data.
 			- Important:
 			  - Retrieval takes minutes to hours, depending on retrieval option.
-			  - Minimum storage duration: 90 days.
+			  - Minimum storage duration: 90 days
 			- Examples: Backup archives, compliance data.
 		7. S3 Glacier Deep Archive
 			- Best for: Very long-term archival data.
@@ -1247,26 +1247,29 @@ Demo: Create multiple ec2 instances and put ALB in front
 		
 		4. Data retrieval
 			Some storage classes charge separately when you retrieve data.
-			Storage class	Retrieval charges
-			S3 Standard	No
-			Intelligent-Tiering	No (standard retrieval)
-			Standard-IA	Yes
-			One Zone-IA	Yes
+			Storage class				Retrieval charges
+			-------------				----------------
+			S3 Standard					No
+			Intelligent-Tiering			No (standard retrieval)
+			Standard-IA					Yes
+			One Zone-IA					Yes
 			Glacier Instant Retrieval	Yes
 			Glacier Flexible Retrieval	Yes
-			Glacier Deep Archive	Yes
+			Glacier Deep Archive		Yes
+
 			For example:
 			- Storing a file in Glacier Deep Archive is cheap.
 			- Retrieving that file incurs retrieval charges.
 		
 		5. Minimum storage duration / Early deletion
 			Some storage classes have minimum storage duration requirements.
-			Storage class	Minimum duration
-			Standard-IA	30 days
-			One Zone-IA	30 days
-			Glacier Instant Retrieval	90 days
-			Glacier Flexible Retrieval	90 days
-			Glacier Deep Archive	180 days
+			Storage class					Minimum duration
+			Standard-IA						30 days
+			One Zone-IA						30 days
+			Glacier Instant Retrieval		90 days
+			Glacier Flexible Retrieval		90 days
+			Glacier Deep Archive			180 days
+
 			Example: 
 				Suppose you store an object in Glacier Deep Archive and delete it after 30 days.
 				You may still be charged for the remaining 150 days of the minimum storage duration. This is called Early deletion charge
@@ -1418,7 +1421,7 @@ S3 Advanced Concepts
 		- Without access points, you might manage all these permissions through a single bucket policy, which can become complicated as applications and teams increase.
 		- Instead of managing every application's access through one large bucket policy, you can create separate access points with appropriate policies and network controls.
 		- Access point policies work alongside the underlying bucket policy; they do not independently override it.
-		- Exam shortcut: Simplify access management for different applications sharing a dataset → S3 Access Points.
+		- Exam shortcut: Simplify access management for different applications sharing a dataset → S3 Access Points
 
 	Encryption: SSE-S3 vs. SSE-KMS
 	------------------------------
@@ -1618,9 +1621,6 @@ S3 Advanced Concepts
 
 
 
-
-
-
 	Lifecycle Rules
 	S3 Analytics – Storage Class Analysis
 	Requester Pays
@@ -1652,6 +1652,7 @@ S3 Advanced Concepts
 	------
 		- RDS is a managed relational database service
 		- Instead of installing and maintaining PostgreSQL/MySQL yourself on EC2, you can create an RDS
+		- A traditional RDS database instance is deployed in a specific Availability Zone (AZ)
 
 	Features:
 	---------
@@ -1668,11 +1669,12 @@ S3 Advanced Concepts
 	RDS endpoint
 	------------
 		- Your application normally connects to RDS through an endpoint, not by hard-coding an instance IP.
-		- For example: mydb.xxxxx.ap-south-1.rds.amazonaws.com
+		- For eg: mydb.xxxxx.ap-south-1.rds.amazonaws.com
 		- This also helps during failover because AWS can manage the underlying infrastructure.
 
 	RDS Multi-AZ
 	------------
+		- RDS supports both Single-AZ and Multi-AZ deployments.
 		- Suppose your database is running in Availability Zone A:
 				AZ-a
 				└── RDS Primary
@@ -1685,6 +1687,7 @@ S3 Advanced Concepts
 			        ↓           ↓
 			     Primary      Standby
 
+		- Data is synchronously replicated.
 		- If the primary database has a failure, AWS can perform a failover to the standby. The application continues connecting through the RDS endpoint.
 		- Multi-AZ is primarily about high availability/failover, not read scaling.
 
@@ -1785,6 +1788,8 @@ S3 Advanced Concepts
 		Aurora
 		├── Aurora MySQL-Compatible
 		└── Aurora PostgreSQL-Compatible
+
+	- An important clarification: Aurora is part of the Amazon RDS service ecosystem, not a completely separate alternative to RDS.
 
 	- Aurora often makes more sense when you need higher scale, availability, and AWS-managed database capabilities and are 
 		willing to pay more than a standard RDS engine.
@@ -1888,11 +1893,25 @@ S3 Advanced Concepts
 	Primary Key
 	-----------
 		- Every DynamoDB table needs a primary key. Two types of primary keys:
-		- Simple primary key
-			- A single partition key:
-		- Composite primary key
-			- Partition Key + Sort Key
-			Eg: PK: userId SK: orderId
+		
+		- Simple primary key (partition key only):
+			- DynamoDB uses the partition key value to determine the physical partition where the item is stored.
+		
+		- Composite primary key (Partition Key + Sort Key)
+			- Together, these two attributes uniquely identify an item.
+
+			Eg: An Orders table.
+				CustomerID (PK)	OrderID (SK)	Product		Amount
+				C101			O001			Laptop		₹60,000
+				C101			O002			Mouse		₹1,000
+				C101			O003			Keyboard	₹2,000
+				C102			O004			Monitor		₹15,000
+				C102			O005			Headphones	₹3,000
+
+				Here:
+				- CustomerID is the Partition Key.
+				- OrderID is the Sort Key.
+				- The Sort Key helps organize and query items belonging to the same partition key.
 
 	Partition Key
 	-------------
@@ -1906,8 +1925,6 @@ S3 Advanced Concepts
 		       ↓        ↓        ↓
 		   Partition  Partition Partition
 		       1          2        3
-
-
 
 	Design
 	------
@@ -2175,7 +2192,7 @@ S3 Advanced Concepts
 			  ↓
 			Create execution environment (AWS prepares an isolated environment to execute your function.)
 			  ↓
-			Initialize runtime (Loads the language runtime (Java, Python, Node.js, etc.) and initializes your function.)
+			Initialize runtime (Loads the language runtime (Java, Python, Node.js, etc.) and initializes your function)
 			  ↓
 			Run function
 
@@ -2213,8 +2230,7 @@ S3 Advanced Concepts
 	Intro:
 	------
 		- AWS CloudFormation is an AWS service used to implement Infrastructure as Code (IaC).
-		- Instead of manually creating AWS resources in the console, you describe your infrastructure in a 
-			template, and CloudFormation creates and manages those resources for you.
+		- Instead of manually creating AWS resources in the console, you describe your infrastructure in a template, and CloudFormation creates and manages those resources for you.
 
 			CloudFormation Template
 			        ↓
@@ -2614,11 +2630,13 @@ S3 Advanced Concepts
 	Intro:
 	------
 		- Amazon VPC (Virtual Private Cloud) is your private network inside AWS.
+
+		Purpose
 		- VPC = your own network in AWS, where you decide how your AWS resources communicate with each other and with the internet.
 		- You are drawing a virtual fence around a slice of AWS infrastructure. Nothing inside your VPC can talk to the outside world, 
-			and no one from the outside world can get in, unless you explicitly set up pathways and rules to allow it. 
+			and no one from the outside world can get in, unless you explicitly set up pathways and rules to allow it
 		- It gives you a private space to deploy your servers (EC2 instances) and databases safely.
-		- It is similar to creating your own network inside a data center.
+
 		- When you create a VPC, you define its IP address range
 
 			AWS Region
